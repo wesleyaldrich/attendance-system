@@ -10,9 +10,8 @@
         </div>
         <div class="right p-1">
             <div class="timestamp">
-                {{-- <h4 class="hour">17</h4>
-                <h4 class="minute">03</h4> --}}
-                <h4>{{ $entry['clock_time'] }}</h4>
+                <h4>{{ $entry['clock_time']->hour }}</h4>
+                <h4>{{ $entry['clock_time']->minute }}</h4>
             </div>
         </div>
     </div>

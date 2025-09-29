@@ -19,9 +19,14 @@
 
 <body>
     <div class="app-content-container quicksand px-1 py-2">
+        @session('success')
+            <p id="flash-success" class="fixed-top alert alert-success">{{ session('success') }}</p>
+        @endsession
+        @session('error')
+            <p id="flash-error" class="fixed-top alert alert-danger">{{ session('error') }}</p>
+        @endsession
         <header class="d-flex flex-column justify-content-center p-2">
-            {{-- TODO: REPLACE WITH ACTUAL DATE --}}
-            <h4>MONDAY, 8 SEPTEMBER 2025</h4>
+            <h4>{{ now('Asia/Jakarta')->format('l, j F Y') }}</h4>
         </header>
         <div class="content d-flex flex-row py-2">
             <div class="left d-flex flex-column">
@@ -42,10 +47,8 @@
                     </script>
                 </div>
                 <div class="list d-flex flex-column p-2">
-                    @foreach ($entries as $e)
-                        <x-attendance-card
-                            :entry="$e"
-                        />
+                    @foreach (collect($entries)->reverse() as $e)
+                        <x-attendance-card :entry="$e" />
                     @endforeach
                 </div>
             </div>
@@ -54,9 +57,15 @@
                     <img src="{{ asset('pfp.png') }}" alt="profile picture">
                 </div>
                 <div class="detail-container d-flex flex-column align-items-center justify-content-center">
-                    <h4>Wesley Aldrich</h4>
-                    <h4>17 A</h4>
-                    <h4>17:03</h4>
+                    @php
+                        $last = end($entries);
+                    @endphp
+
+                    @if ($last)
+                        <h4>{{ $last['name'] }}</h4>
+                        <h4>{{ $last['class'] }}</h4>
+                        <h4>{{ \Carbon\Carbon::parse($last['clock_time'])->format('H:i') }}</h4>
+                    @endif
                 </div>
             </div>
             <div class="right d-flex flex-column py-2">
@@ -92,8 +101,20 @@
         </div>
     </footer>
 </body>
-<style>
 
-</style>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const flashes = document.querySelectorAll("#flash-success, #flash-error");
+
+        flashes.forEach(flash => {
+            setTimeout(() => {
+                flash.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+                flash.style.opacity = "0";
+                flash.style.transform = "translateY(-20px)";
+                setTimeout(() => flash.remove(), 500);
+            }, 3000);
+        });
+    });
+</script>
 
 </html>

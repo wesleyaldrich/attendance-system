@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -9,26 +10,25 @@ class AttendanceController extends Controller
 {
     public function index()
     {
-        $file = 'current.txt';
+        $entries = [];
 
-        if (Storage::exists($file)) {
-            $lines = explode("\n", trim(Storage::get($file)));
+        if (Storage::exists('current.txt')) {
+            $lines = Storage::get('current.txt');
+            $lines = explode("\n", trim($lines));
 
-            $entries = collect($lines)
-                ->filter() // remove empty lines
-                ->map(function ($line) {
-                    // Expected format: id|name|class|clock_type|timestamp
-                    [$id, $name, $class, $clockType, $timestamp] = explode('|', $line);
-                    return [
-                        'student_id' => $id,
-                        'name'       => $name,
-                        'class'      => $class,
-                        'clock_type' => $clockType,
-                        'clock_time' => $timestamp,
+            foreach ($lines as $line) {
+                $parts = explode('|', $line);
+
+                if (count($parts) >= 5) {
+                    $entries[] = [
+                        'id'         => $parts[0],
+                        'name'       => $parts[1],
+                        'class'      => $parts[2],
+                        'clock_type' => $parts[3],
+                        'clock_time' => Carbon::parse($parts[4]), // ✅ parse into Carbon
                     ];
-                });
-        } else {
-            $entries = collect();
+                }
+            }
         }
 
         return view('index', compact('entries'));
@@ -40,7 +40,7 @@ class AttendanceController extends Controller
         $students  = $this->getStudents();
 
         if (!isset($students[$studentId])) {
-            return response()->json(['error' => 'Student not found'], 404);
+            return back()->with('error', 'Student not found!');
         }
 
         $student   = $students[$studentId];
@@ -61,7 +61,7 @@ class AttendanceController extends Controller
 
         Storage::append('current.txt', $record);
 
-        return back();
+        return back()->with('success', 'Successfully logged!');
     }
 
     private function getStudents()
