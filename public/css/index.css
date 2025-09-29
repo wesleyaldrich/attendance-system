@@ -1,0 +1,231 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+.open-sans {
+    font-family: "Open Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+} */
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap');
+
+.quicksand {
+    font-family: "Quicksand", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+    color: #3d3d3d;
+}
+
+body {
+    height: 100vh;
+}
+
+.app-content-container {
+    height: 92vh;
+    width: 100%;
+    background-color: #dfdfdf;
+}
+
+header {
+    height: 6%;
+    color: #3d3d3d;
+    background-color: #fafafa;
+    border-radius: 8px;
+}
+
+header h4 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.content {
+    height: 94%;
+    gap: 12px;
+}
+
+.content div {
+    height: 100%;
+}
+
+.left {
+    width: 30%;
+    gap: 12px;
+}
+
+.left .form-group {
+    background-color: #fafafa;
+    border-radius: 8px;
+    height: fit-content;
+}
+
+.left .form-group label {
+    font-weight: 600;
+}
+
+.left .form-group p {
+    font-size: 0.85rem;
+    font-weight: 400;
+    margin: 0;
+    text-align: right;
+}
+
+.left .list {
+    background-color: #fafafa;
+    border-radius: 8px;
+    gap: 6px;
+}
+
+.left .list .attendance-card {
+    height: 100px;
+    border: 1.5px solid #3d3d3d;
+    border-radius: 8px;
+}
+
+.left .list .attendance-card .attendance-content {
+    height: 100%;
+}
+
+.left .list .attendance-card .attendance-content .img-container img {
+    height: 100%;
+}
+
+.left .list .attendance-card .attendance-content .user-details {
+    margin-left: 4px;
+    flex: 1;
+}
+
+.left .list .attendance-card .attendance-content .user-details h4 {
+    margin: 0;
+    font-weight: 500;
+}
+
+.left .list .attendance-card .attendance-content .user-details .name {
+    font-size: 1.4rem;
+}
+
+.left .list .attendance-card .attendance-content .user-details .class-code {
+    margin-top: auto;
+    font-size: 1rem;
+}
+
+.left .list .attendance-card .attendance-content .user-details .type {
+    font-size: 1rem;
+}
+
+.left .list .attendance-card .attendance-content .right {
+    width: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.left .list .attendance-card .attendance-content .right .timestamp {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(48, 148, 241);
+    border-radius: 8px;
+}
+
+.left .list .attendance-card .attendance-content .right .timestamp h4 {
+    margin: 0;
+    color: #fafafa;
+}
+
+.middle {
+    width: 54%;
+    background-color: #fafafa;
+    border-radius: 8px;
+}
+
+.middle .pfp-container img {
+    max-width: 400px;
+}
+
+.middle .detail-container {
+    background-color: rgb(48, 148, 241);
+    gap: 4px;
+    border-radius: 8px;
+}
+
+.middle .detail-container h4 {
+    margin: 0;
+    font-weight: 600;
+    color: #fafafa;
+}
+
+.right {
+    width: 16%;
+    background-color: #fafafa;
+    border-radius: 8px;
+    gap: 16px;
+}
+
+.right h5 {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.right .reports {
+    gap: 12px;
+}
+
+.right .reports div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffcfcf;
+    border-radius: 8px;
+    height: 100px;
+}
+
+.right .reports div h4 {
+    color: #fafafa;
+    font-weight: 600;
+    margin: 0;
+}
+
+.right .reports .ontime {
+    background-color: rgb(8, 173, 8);
+}
+
+.right .reports .late {
+    background-color: #ffae00;
+}
+
+.right .reports .absent {
+    background-color: rgb(255, 72, 72);
+}
+
+.right .reports .total {
+    background-color: rgb(48, 148, 241);
+}
+
+footer {
+    height: 8vh;
+    color: #696969;
+    background-color: #dfdfdf;
+}
+
+footer .footer-container {
+    height: 100%;
+    background-color: #f4f4f4;
+}
+
+footer .footer-container h4 {
+    font-size: 1.3rem;
+    font-style: italic;
+    margin: 0;
+}
+
+footer .footer-container .brand {
+    font-weight: 700;
+    font-style: normal;
+}
