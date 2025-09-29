@@ -8,7 +8,9 @@ class Attendance extends Model
 {
     protected $fillable = [
         'user_id',
+        'student_name',
+        'class_code',
         'clock_type',
-        'submitted',
+        'clock_time',
     ];
 }

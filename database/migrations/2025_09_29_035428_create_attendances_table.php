@@ -14,8 +14,10 @@ return new class extends Migration
         Schema::create('attendances', function (Blueprint $table) {
             $table->id();
             $table->string('user_id');
-            $table->enum('clock_type', ['in', 'out']);
-            $table->boolean('submitted')->default(false);
+            $table->string('student_name');
+            $table->string('class_code');
+            $table->string('clock_type');
+            $table->timestamp('clock_time');
             $table->timestamps();
         });
     }

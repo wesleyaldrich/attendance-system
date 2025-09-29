@@ -2,51 +2,86 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Attendance;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Storage;
 
 class AttendanceController extends Controller
 {
     public function index()
     {
-        return view('index');
+        $file = 'current.txt';
+
+        if (Storage::exists($file)) {
+            $lines = explode("\n", trim(Storage::get($file)));
+
+            $entries = collect($lines)
+                ->filter() // remove empty lines
+                ->map(function ($line) {
+                    // Expected format: id|name|class|clock_type|timestamp
+                    [$id, $name, $class, $clockType, $timestamp] = explode('|', $line);
+                    return [
+                        'student_id' => $id,
+                        'name'       => $name,
+                        'class'      => $class,
+                        'clock_type' => $clockType,
+                        'clock_time' => $timestamp,
+                    ];
+                });
+        } else {
+            $entries = collect();
+        }
+
+        return view('index', compact('entries'));
     }
 
     public function store(Request $request)
     {
-        // Decide clock type based on time
-        $now = now();
-        $clockType = $now->lte($now->copy()->setTime(8, 0)) ? 'in' : 
-                     ($now->gte($now->copy()->setTime(17, 0)) ? 'out' : 'in'); 
+        $studentId = $request->input('student_id');
+        $students  = $this->getStudents();
 
-        // Prevent duplicate clock in/out for same day
-        $existing = Attendance::where('user_id', $request->user_id)
-            ->whereDate('created_at', today())
-            ->where('clock_type', $clockType)
-            ->exists();
-
-        if ($existing) {
-            return response()->json(['message' => "Already clocked {$clockType} today"], 400);
+        if (!isset($students[$studentId])) {
+            return response()->json(['error' => 'Student not found'], 404);
         }
 
-        // Save attendance
-        Attendance::create([
-            'user_id'   => $request->user_id,
-            'clock_type'=> $clockType,
-            'submitted' => false,
-        ]);
+        $student   = $students[$studentId];
+        $timestamp = now('Asia/Jakarta')->toDateTimeString();
 
-        // Count unsent
-        $unsentCount = Attendance::where('submitted', false)->count();
+        // Determine clock type (clock-in vs clock-out)
+        // $hour = now('Asia/Jakarta')->hour;
+        // $clockType = $hour <= 8 ? 'clock_in' : ($hour >= 17 ? 'clock_out' : 'invalid');
 
-        if ($unsentCount >= 10) {
-            Artisan::call('attendance:submit-batch');
+        // if ($clockType === 'invalid') {
+        //     return response()->json(['error' => 'Not valid attendance time'], 400);
+        // }
+
+        // FOR DEMONSTRATION ONLY
+        $clockType = "ATTEND";
+
+        $record = "{$studentId}|{$student['name']}|{$student['class']}|{$clockType}|{$timestamp}";
+
+        Storage::append('current.txt', $record);
+
+        return back();
+    }
+
+    private function getStudents()
+    {
+        $file = 'students.txt';
+        $students = [];
+
+        if (Storage::exists($file)) {
+            $lines = explode("\n", trim(Storage::get($file)));
+
+            foreach ($lines as $line) {
+                [$id, $name, $class] = explode('|', $line);
+
+                $students[trim($id)] = [
+                    'name'  => trim($name),
+                    'class' => trim($class), // 🔹 trims newline/spaces
+                ];
+            }
         }
 
-        return response()->json([
-            'message' => "Clocked {$clockType} successfully",
-            'unsent_count' => $unsentCount,
-        ]);
+        return $students;
     }
 }

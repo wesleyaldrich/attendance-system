@@ -26,47 +26,27 @@
         <div class="content d-flex flex-row py-2">
             <div class="left d-flex flex-column">
                 <div class="form-group px-3 py-2">
-                    <label for="user_id">ID Number</label>
-                    <input type="text" name="user_id" id="user_id" class="form-control" autofocus>
-                    <p>*Press Enter to Submit</p>
+                    <form id="attendance-form" method="POST" action="{{ route('attendance.submit') }}">
+                        @csrf
+                        <label for="student_id">ID Number</label>
+                        <input type="text" name="student_id" id="student_id" class="form-control" autofocus>
+                        <p>*Press Enter to Submit</p>
+                    </form>
+                    <script>
+                        document.getElementById('student_id').addEventListener('keydown', function(e) {
+                            if (e.key === 'Enter') {
+                                e.preventDefault();
+                                document.getElementById('attendance-form').submit();
+                            }
+                        });
+                    </script>
                 </div>
                 <div class="list d-flex flex-column p-2">
-                    <div class="attendance-card">
-                        <div class="attendance-content d-flex flex-row">
-                            <div class="img-container p-1">
-                                <img src="{{ asset('pfp.png') }}" alt="profile picture">
-                            </div>
-                            <div class="user-details d-flex flex-column">
-                                <h4 class="name">Wesley Aldrich</h4>
-                                <h4 class="class-code">17 A</h4>
-                                <h4 class="type">GO HOME</h4>
-                            </div>
-                            <div class="right p-1">
-                                <div class="timestamp">
-                                    <h4 class="hour">17</h4>
-                                    <h4 class="minute">03</h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="attendance-card">
-                        <div class="attendance-content d-flex flex-row">
-                            <div class="img-container p-1">
-                                <img src="{{ asset('pfp.png') }}" alt="profile picture">
-                            </div>
-                            <div class="user-details d-flex flex-column">
-                                <h4 class="name">Wesley Aldrich</h4>
-                                <h4 class="class-code">17 A</h4>
-                                <h4 class="type">GO HOME</h4>
-                            </div>
-                            <div class="right p-1">
-                                <div class="timestamp">
-                                    <h4 class="hour">17</h4>
-                                    <h4 class="minute">03</h4>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    @foreach ($entries as $e)
+                        <x-attendance-card
+                            :entry="$e"
+                        />
+                    @endforeach
                 </div>
             </div>
             <div class="middle d-flex flex-column">
